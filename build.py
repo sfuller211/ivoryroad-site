@@ -336,7 +336,7 @@ def build_funnel():
 # ---------------------------------------------------------------- pages
 # (output path, fragment file, <title>, meta description)
 PAGES = [
-    ("",                      "home.html",           "Ivory Road | Real Talk Books for Teen Boys & Ruby Doodle Coloring Books",
+    ("",                      "home.html",           "Real Talk: Faith-Based Books for Teen Boys | Ivory Road",
      "Home of Real Talk, faith-based books helping teen boys grow in identity, confidence and faith, and Ruby Doodle coloring books. Free guides for families."),
     ("pages/real-talk",       "real-talk.html",      "Real Talk | Faith-Based Books for Teen Boys | Ivory Road",
      "Faith-based books helping teen boys grow in identity, confidence, character and everyday faith. For parents, family, mentors, and gifts."),
@@ -849,7 +849,7 @@ def build_journal_index(live):
 </script>
 """.format(cards=cards, chips=chips)
     write([BLOG.strip("/")], render(body, "Real Talk Articles | Ivory Road",
-          "Honest writing for parents of teen boys. Identity, emotions, and real-life faith.",
+          "Honest writing for parents of teen boys on identity, emotions, and real-life faith. What he feels but won't say, and how to meet him there.",
           SITE + BLOG + "/", subnav=BLOG.strip("/")))
 
 def build_feed(live):
