@@ -887,6 +887,46 @@ def build_sitemap(urls):
         "User-agent: *\nAllow: /\n\nSitemap: {}/sitemap.xml\n".format(SITE), encoding="utf-8")
 
 # ---------------------------------------------------------------- main
+# ---------------------------------------------------------------- link cleanup
+# Rewrites internal links in the built HTML so they point straight at the
+# canonical address: www host, https, trailing slash. Without this, each
+# slashless link costs a 308 hop and each apex link a 301 hop.
+_HREF = re.compile(r'href="([^"]*)"')
+
+def _canon_href(url):
+    for apex in ("https://ivoryroad.shop", "http://ivoryroad.shop", "http://www.ivoryroad.shop"):
+        if url == apex or url.startswith(apex + "/") or url.startswith(apex + "?") or url.startswith(apex + "#"):
+            url = SITE + url[len(apex):]
+            break
+    if url == SITE:
+        return SITE + "/"
+    if url.startswith(SITE):
+        prefix, rest = SITE, url[len(SITE):]
+    elif url.startswith("/") and not url.startswith("//"):
+        prefix, rest = "", url
+    else:
+        return url
+    cut = len(rest)
+    for ch in "?#":
+        i = rest.find(ch)
+        if i != -1:
+            cut = min(cut, i)
+    path, tail = rest[:cut], rest[cut:]
+    if path and not path.endswith("/") and "." not in path.rsplit("/", 1)[-1]:
+        if (DIST / path.lstrip("/") / "index.html").exists():
+            path += "/"
+    return prefix + path + tail
+
+def normalize_links():
+    changed = 0
+    for f in DIST.rglob("*.html"):
+        s = f.read_text(encoding="utf-8")
+        t = _HREF.sub(lambda m: 'href="{}"'.format(_canon_href(m.group(1))), s)
+        if t != s:
+            f.write_text(t, encoding="utf-8")
+            changed += 1
+    print("Normalized links in {} files".format(changed))
+
 def main():
     # Rebuild in place. Files are overwritten, not deleted first, because some
     # synced/managed folders disallow unlink. If you rename or remove a page,
@@ -992,6 +1032,7 @@ def main():
         "/products/*                  /pages/ruby-doodle/      301\n"
         "/pages/dr-scott-fuller       /pages/about-us/         301\n"
         "/pages/data-sharing-opt-out  /pages/privacy-policy/   301\n"
+        "/pages/privacy               /pages/privacy-policy/   301\n"
         "/pages/how-to-use-real-talk-series  /pages/real-talk/ 301\n"
         "/pages/real-talk-links       /pages/real-talk/        301\n"
         "/pages/20-free-coloring-pages-by-ruby-doodle  /rd/  301\n"
@@ -1005,6 +1046,8 @@ def main():
         "/pages/for-youth-pastors /pages/for-leaders/ 301\n"
         "/blogs/real-talk-articles/when-teen-son-feels-alone  /blogs/real-talk-articles/teen-boy-loneliness-what-god-sees  301\n",
         encoding="utf-8")
+
+    normalize_links()
 
     n_html = sum(1 for _ in DIST.rglob("index.html"))
     print("Built {} pages ({} live articles) into {}".format(n_html, len(live), DIST))
