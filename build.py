@@ -566,14 +566,14 @@ SUBNAV_PAGES = {
 FOOTER = [
     ("Real Talk", [("Real Talk Series","/pages/real-talk"),("For Parents","/pages/for-parents"),
                    ("For Teen Guys","/pages/for-teen-guys"),("For Leaders","/pages/for-leaders"),
-                   ("Free Downloads","/pages/free-guides")],
+                   ("Free Downloads","/pages/free-guides"),("Leave a Review","/pages/real-talk-review")],
      [("Instagram","https://www.instagram.com/realtalkbookseries/"),
       # The vanity URL facebook.com/realtalkbookseries is dead. This page only
       # resolves by numeric profile id. Do not "tidy" this back to a name.
       ("Facebook","https://www.facebook.com/profile.php?id=61590076012812"),
       ("TikTok","https://www.tiktok.com/@realtalkbookseries")]),
     ("Ruby Doodle", [("Browse the Collection","https://payhip.com/IvoryRoadDigitalShop"),
-                     ("Free Coloring Pages","/rd/")], []),
+                     ("Free Coloring Pages","/rd/"),("Leave a Review","/pages/ruby-doodle-review")], []),
     ("Ivory Road", [("About Us","/pages/about-us"),("Articles",BLOG + "/"),
                     ("Contact","/pages/contact"),("Privacy Policy","/pages/privacy-policy")],
      [("Instagram","https://www.instagram.com/ivoryroadshop"),
