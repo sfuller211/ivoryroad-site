@@ -22,6 +22,7 @@ STATIC = ROOT / "static"
 DIST = ROOT / "dist"
 
 SITE = "https://www.ivoryroad.shop"
+DEFAULT_OGIMAGE = "/static/images/share-default.jpg"  # 1200x630, add this file to turn on link previews
 BLOG = "/blogs/real-talk-articles"
 
 # ---------------------------------------------------------------- funnel
@@ -341,27 +342,27 @@ PAGES = [
     ("pages/real-talk",       "real-talk.html",      "Real Talk | Faith-Based Books for Teen Boys | Ivory Road",
      "Faith-based books helping teen boys grow in identity, confidence, character and everyday faith. For parents, family, mentors, and gifts."),
     ("pages/for-parents",     "for-parents.html",    "For Parents | Real Talk | Ivory Road",
-     "Teen boys are hard to read. Real Talk gives you a way back in, and gives him something to work through on his own."),
+     "Teen boys get quiet and hard to read. Real Talk is a faith-based book series that helps you stay connected and gives him something to work through on his own."),
     ("pages/for-teen-guys",   "for-teen-guys.html",  "For Teen Guys | Real Talk | Ivory Road",
-     "Not a textbook. Not a lecture. More like a conversation about the stuff that is hard to say out loud."),
+     "Not a textbook. Not a lecture. Real Talk is a faith-based book for teen guys about identity, emotions, and the stuff that is hard to say out loud."),
     ("pages/for-leaders",     "for-leaders.html",    "For Youth Leaders | Real Talk Small Group Curriculum",
-     "Twelve session outlines, discussion questions, and facilitator notes for leading teen guys through Real Talk."),
+     "Real Talk small group curriculum for youth leaders: twelve session outlines, discussion questions, and facilitator notes for leading teen guys."),
     ("pages/ruby-doodle",     "ruby-doodle.html",    "Ruby Doodle Coloring Books | Ivory Road",
-     "Coloring books for people who like to slow down, stay creative, and enjoy a few peaceful minutes."),
+     "Ruby Doodle coloring books for adults and kids who like to slow down. Seasonal scenes, classic cars, animals, and large print designs, in print and digital."),
     ("pages/free-guides",     "free-guides.html",    "Free Downloads | Ivory Road",
-     "Free resources for parents of teen boys and for teen guys themselves. No purchase needed."),
-    ("pages/hearts-and-home", "hearts-and-home.html","Real Talk Hearts & Home | Free Guide for Parents | Ivory Road",
-     "A free, practical guide to help you connect with your son in real, everyday moments."),
+     "Three free downloads: a Real Talk guide for parents of teen boys, a Real Talk guide for teen guys, and 20 Ruby Doodle coloring pages. No purchase needed."),
+    ("pages/hearts-and-home", "hearts-and-home.html","Hearts & Home: Free Guide for Parents | Ivory Road",
+     "A free guide for parents of teen boys. Practical, faith-based ideas to help you connect with your son in real, everyday moments at home."),
     ("pages/real-talk-tools", "real-talk-tools.html","Real Talk Tools | Free Guide for Teen Guys | Ivory Road",
-     "A free set of reflection prompts and tools for teen guys figuring things out."),
+     "A free set of reflection prompts and tools for teen guys figuring things out. Built from the Real Talk book series. Free download, no purchase needed."),
     ("pages/about-us",        "about-us.html",       "About Ivory Road",
-     "We started Ivory Road because we love working together and we love encouraging others."),
-    ("pages/contact",         "contact.html",        "Contact | Ivory Road", "Get in touch with Ivory Road."),
-    ("pages/privacy-policy",  "privacy.html",        "Privacy Policy | Ivory Road", "How Ivory Road handles your information."),
+     "Ivory Road is a small family brand run by Scott and Melody Fuller. We make the Real Talk books for teen boys and the Ruby Doodle coloring books."),
+    ("pages/contact",         "contact.html",        "Contact | Ivory Road", "Contact Ivory Road with questions about the Real Talk books for teen boys, Ruby Doodle coloring books, or an order. Email us at hello@ivoryroad.shop."),
+    ("pages/privacy-policy",  "privacy.html",        "Privacy Policy | Ivory Road", "How Ivory Road collects, uses, and protects your information when you visit our site, download a free guide, or sign up for our emails."),
     ("pages/real-talk-review", "real-talk-review.html", "Leave a Review | Real Talk | Ivory Road",
-     "Leave an honest Amazon review for the Real Talk book you read. Takes about two minutes."),
+     "Read a Real Talk book? Leave an honest Amazon review. It takes about two minutes and helps other parents and leaders find the series."),
     ("pages/ruby-doodle-review", "ruby-doodle-review.html", "Leave a Review | Ruby Doodle | Ivory Road",
-     "Leave an honest Amazon review for the Ruby Doodle coloring book you colored."),
+     "Colored a Ruby Doodle book? Leave an honest Amazon review. It takes about two minutes and helps other colorers find books they will enjoy."),
 ]
 
 NAV = [
@@ -658,6 +659,10 @@ def subnav_html(current=""):
 
 def render(body, title, desc, canonical, ogtype="website", ogimage=None, subnav=None, published=None, schema=None):
     og = ''
+    # Default share image for pages without their own. Only used once the file
+    # exists, so no broken image tag is ever published.
+    if not ogimage and (ROOT / DEFAULT_OGIMAGE.lstrip("/")).exists():
+        ogimage = DEFAULT_OGIMAGE
     if ogimage:
         og = '<meta property="og:image" content="{}{}">\n'.format(SITE, ogimage)
     if published:
@@ -961,6 +966,7 @@ def main():
         write(path.split("/") if path else [], render(src.read_text(encoding="utf-8"),
               title, desc, SITE + ("/" + path + "/" if path else "/"),
               subnav=path if path in SUBNAV_PAGES else None,
+              ogimage="/static/images/share-ruby-doodle.jpg" if path.startswith("pages/ruby-doodle") else None,
               schema=page_schema))
         urls.append("/" + path + "/" if path else "/")
 
@@ -1028,6 +1034,7 @@ def main():
         "/products/digital-bundle-the-master-collection-coloring-pages https://payhip.com/b/ME1vx 301\n"
         "/products/real-talk-hearts-and-home  /pages/hearts-and-home/  301\n"
         "/products/real-talk-tools-free-starter-pack-for-teen-guys-pdf  /pages/real-talk-tools/  301\n"
+        "/products/real-talk          /pages/real-talk/       301\n"
         "/products/real-talk-*        /pages/real-talk/       301\n"
         "/products/*                  /pages/ruby-doodle/      301\n"
         "/pages/dr-scott-fuller       /pages/about-us/         301\n"
